@@ -740,7 +740,7 @@ function openCarta(){carta.innerHTML=`<div class="row m mut" style="cursor:defau
  carta.classList.add('on');pv.classList.remove('on')}
 carta.addEventListener('click',e=>{const t=e.target.closest('[data-i]');if(t)openP(+t.dataset.i)});
 /* ── INTERIORS: each home serves its own inside ── */
-const INT={INDEX:'CAL',STRIPS:'CAL',DUMONT:'CAL',RUE:'SLIDES',DOCK:'CAL',ORBIT:'CAL'};
+const INT={INDEX:'CAL',STRIPS:'CAL',DUMONT:'CAL',RUE:'CAL',DOCK:'CAL',ORBIT:'CAL'};
 let pvClean=null;
 const isV=f=>/\.mp4$/i.test(f);
 const forceDark=on=>{window._dk=on;const nb=document.getElementById('night'),d=document.documentElement;if(on){document.body.classList.add('night');d.classList.add('night');nb.style.visibility='hidden'}else{nb.style.visibility='';let n=false;try{n=localStorage.getItem('dq-night')==='1'}catch(e){}document.body.classList.toggle('night',n);d.classList.toggle('night',n)}};
