@@ -383,7 +383,19 @@ body.lt.noline{--line:transparent}
 #pv.k-cal .crh>.img video{width:100%;height:100%;object-fit:cover}
 @media (max-width:760px){#pv.k-cal .cg>div.crh{display:block!important}#pv.k-cal .crh .cht{padding:0 2px 16px}#pv.k-cal .crh>.img{width:100%}}
 .crh>.img{position:relative}.snd{position:absolute;left:14px;bottom:12px;color:#fff;mix-blend-mode:difference;cursor:pointer;z-index:2;user-select:none}
-#pv.k-cal .crt .cht{max-width:320px}#pv.k-cal .cg>.din .img{aspect-ratio:5651/8000!important}</style>
+#pv.k-cal .crt .cht{max-width:320px}#pv.k-cal .cg>.din .img{aspect-ratio:5651/8000!important}
+/* ══ MOBILE PASS — one column, nothing loose, nothing tiny ══ */
+@media (max-width:760px){
+ #pv.k-cal .cg>.cr2,#pv.k-cal .cg>.cr3,#pv.k-cal .cg>.cr4,#pv.k-cal .cg>.hf,#pv.k-cal .cg>.wide,#pv.k-cal .cg>.din,#pv.k-cal .cg>.cr3.wide{grid-template-columns:1fr!important}
+ #pv.k-cal .cr3 .img:nth-child(3){grid-column:auto!important}
+ #pv.k-cal .cr3:not(.wide) .img:nth-child(3){aspect-ratio:4/5!important}
+ #pv.k-cal .ch .chg{grid-template-columns:1fr!important}
+ body:has(#pv.on) #ft{display:none}
+ body:has(#pv.on) #pv{bottom:0}
+ .r-dock .it:not(.c) .nm,.r-dock .it:not(.c) .fm{opacity:0}
+ .r-dock .it{bottom:22vh}
+}
+</style>
 </head>
 <body>
 <header id="hd">
@@ -598,7 +610,7 @@ function recRue(el){const w=document.createElement('div');w.className='r-rue';el
  w.innerHTML=`<div class="m bk mut">(Donquiles)</div><div class="line">${one+one+one}</div><div class="m lbl" id="rl">&nbsp;</div><div class="m ex">Explore the work. ${P.length} projects, served in random order. ©${new Date().getFullYear()}</div>`;
  const line=w.querySelector('.line'),lbl=w.querySelector('#rl');let x=0,v=.35,boost=0,raf,hov=false;
  const seg=()=>line.scrollWidth/3;
- const GROW=1.45,size=()=>{const W=el.clientWidth,Ha=el.clientHeight-120,cur=W<760?W*.44:(parseFloat(getComputedStyle(document.body).getPropertyValue('--col'))||100)*3.4,bw=Math.min(W<760?W*.38:cur*.7,Ha*.95/GROW*.8);w.style.setProperty('--tw',bw+'px');w.style.setProperty('--tg',bw*GROW+'px')};size();addEventListener('resize',size);
+ const GROW=1.45,size=()=>{const W=el.clientWidth,Ha=el.clientHeight-120,cur=W<760?W*.44:(parseFloat(getComputedStyle(document.body).getPropertyValue('--col'))||100)*3.4,bw=Math.min(W<760?W*.5:cur*.7,Ha*.95/GROW*.8);w.style.setProperty('--tw',bw+'px');w.style.setProperty('--tg',bw*GROW+'px')};size();addEventListener('resize',size);
  let big=null;const pw=new Map();
  const setBig=t=>{if(t===big)return;if(big){big.classList.remove('big');pw.set(big,big.offsetWidth)}big=t;if(t){t.classList.add('big');if(!pw.has(t))pw.set(t,t.offsetWidth)}};
  // a growing cover stays centred on itself: half of its extra width goes left, half right
@@ -721,7 +733,7 @@ function recOrbit(el){const w=document.createElement('div');w.className='r-orb';
  const N=P.length,its=P.map((p,i)=>{const d=document.createElement('div');d.className='o';d.dataset.i=i;d.innerHTML=`<div class="img" style="background-image:url(${M+p.cov})"></div>`;w.appendChild(d);return d});
  let a=R()*Math.PI*2,v=.0026,boost=0,hov=-1,raf,front=-1;const TILT=-Math.PI/4;
  const tick=()=>{const W=el.clientWidth,H=el.clientHeight,cx=W/2,cy=H/2,mob=W<760;
-  const base=Math.min(H*.2,mob?110:180),A=Math.min((W/2-base*.45)/.76,(H/2-base*.62)/.76),B=A*.34;
+  const base=Math.min(H*.22,mob?165:180),A=Math.min((W/2-base*.45)/.76,(H/2-base*.62)/.76),B=A*.34;
   if(hov<0)a+=v;a+=boost;boost*=.93;let best=-2,bi=0;
   its.forEach((d,i)=>{const t=a+i*2*Math.PI/N,ex=Math.cos(t)*A,ey=Math.sin(t)*B,x=cx+ex*Math.cos(TILT)-ey*Math.sin(TILT),y=cy+ex*Math.sin(TILT)+ey*Math.cos(TILT);
    const depth=Math.sin(t),s=.5+.5*(depth+1)/2*1.15,h=base*s,wd=h*.8;if(depth>best){best=depth;bi=i}
