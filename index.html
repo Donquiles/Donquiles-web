@@ -335,6 +335,8 @@ body.lt.noline{--line:transparent}
 @media (max-width:760px){#pv.k-cal .cz{grid-template-columns:1fr;padding:22px 4px 50px}#pv.k-cal .cr3.wide{grid-template-columns:1fr 1fr 1fr}}
 
 #pv .cn,#pv .pn,#rname{display:none!important}
+@media (max-width:760px){#hd .rc,#hd nav a{white-space:nowrap}#hd nav{gap:10px!important}#hd{gap:10px!important}}@media (max-width:370px){#hd nav{gap:8px!important}#hd{gap:8px!important;padding-left:12px!important;padding-right:12px!important}#hd .logo{width:92px!important}}
+#pv .nx{display:flex;flex-direction:column;align-items:flex-start;gap:.3em;font-family:HDM,var(--disp);text-transform:uppercase;letter-spacing:-.04em;line-height:.95;filter:url(#ink0)}#pv .nx a{display:block;cursor:pointer}#pv .nx i{white-space:nowrap}#pv .nx a:first-child i{margin-right:.2em}#pv .nx a:last-child i{margin-left:.2em}#pv .nx i{font-style:normal;flex:none}#pv .nx a:hover{color:var(--acc)}#pv.k-cal aside .nx,#pv.k-cal aside .nx span,#pv.k-cal aside .nx i{font-size:24px!important;line-height:.95!important}#pv.k-cal aside .nx{margin-top:auto;padding:40px 0 4px}@media (min-width:761px){#pv.k-cal .cg .nx{display:none}}@media (max-width:760px){#pv.k-cal aside .nx{display:none}}#pv.k-cal .cg .nx,#pv.k-cal .cg .nx span,#pv.k-cal .cg .nx i{font-size:26px!important;line-height:.95!important}#pv.k-cal .cg .nx{align-items:flex-start;text-align:left;padding:0 4px;filter:none}#pv.k-cal .pf section{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:end}#pv.k-cal .pf{display:grid;grid-template-columns:2fr 1fr;gap:18px 48px;margin-top:60px;padding:16px 14px 10px;border-top:1px solid var(--line);align-items:end}#pv.k-cal .pf div{display:flex;flex-direction:column;gap:3px}#pv.k-cal .pf a{font-size:var(--f-xs);cursor:pointer}#pv.k-cal .pf a:hover{color:var(--acc)}#pv.k-cal .pf-top{justify-self:end}#pv.k-cal .pf .pf-id{grid-column:1/-1;margin-bottom:10px}@media (max-width:760px){#pv.k-cal .cg .cz{padding-bottom:22px!important}#pv.k-cal .pf{grid-template-columns:1fr;gap:18px;margin-top:48px;padding:16px 4px 8px}}
 @media (min-width:761px){#ft>#pick{grid-column:1/7!important;justify-self:start!important;margin-left:0!important;white-space:nowrap}}
 #pv.k-cal .cine .img{aspect-ratio:40/17}
 @media (max-width:760px){#pv.k-cal .cg>.cine .img,#pv.k-cal .cg>.k24 .img{aspect-ratio:16/9!important}}
@@ -420,7 +422,7 @@ body.lt.noline{--line:transparent}
  <div class="r m"><span class="mut" id="ver"></span><a class="rc" id="night" title="Night mode (N)">Night</a><a class="rc" id="cook" title="Serve a new version (R)">↻ Re-cook</a></div>
 </header>
 <main id="stage"></main>
-<footer id="ft" class="m"><span id="rname"></span><span id="pick"></span><span class="mut">Art Direction / Design / AI — Barcelona</span></footer>
+<footer id="ft" class="m"><span id="rname"></span><span id="pick"></span><span class="mut">Creative Direction / Design / AI — Barcelona / London</span></footer>
 <div id="carta"></div>
 <div id="pv"></div>
 <div id="gl"></div>
@@ -695,7 +697,7 @@ function recSonori(el){const w=document.createElement('div');w.className='r-son'
 function recChroma(el){const w=document.createElement('div');w.className='r-chr';el.appendChild(w);let fam='All',mode='Grid';
  w.innerHTML=`<div class="hd2"><h2 id="ct">All</h2><div></div><div class="fl m"><span class="mut">Filter</span>${['All','Creative Direction','Art Direction','Graphic Design','AI'].map(f=>`<a data-f="${f}">${f}</a>`).join('')}</div><div class="vw m"><span class="mut">View</span><a data-v="Grid">Grid</a><a data-v="List">List</a></div></div>
  <div id="cb"></div><div class="mk">DONQUILES<sup>DQ</sup></div>
- <div class="fo m"><div>Donquiles<br><span class="mut">Art direction / Design / AI</span></div><div class="mut">Index<br>Info</div><div>Barcelona<br><span class="mut">${new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</span></div><div><span class="mut">Do you have a project? Let’s talk</span><br><a href="mailto:hello@donquiles.com">hello@donquiles.com</a></div></div>`;
+ <div class="fo m"><div>Donquiles<br><span class="mut">Creative Direction / Design / AI</span></div><div class="mut">Index<br>Info</div><div>Barcelona<br><span class="mut">${new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</span></div><div><span class="mut">Do you have a project? Let’s talk</span><br><a href="mailto:hello@donquiles.com">hello@donquiles.com</a></div></div>`;
  const cb=w.querySelector('#cb');
  const draw=()=>{const L=P.map((p,i)=>({p,i})).filter(o=>fam==='All'||(o.p.fs||[]).includes(fam));w.querySelector('#ct').textContent=fam;
   w.querySelectorAll('[data-f]').forEach(a=>a.classList.toggle('on',a.dataset.f===fam));w.querySelectorAll('[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===mode));
@@ -841,7 +843,8 @@ function openP(i){const p=P[i],imgs=p.nc?p.g.slice():[p.cov,...p.g.filter(g=>g!=
  else{ // SONORI
   const g2=imgs[1]||null;
   html=head+`<div class="so"><div class="so-n mut m">${p.n}</div><h1 class="pt so-t">${p.t}</h1><div class="so-a img" style="${bgi(imgs[0])}"></div>${g2?`<div class="so-b img" style="${bgi(g2)}"></div>`:''}<div class="so-d m"><span class="mut">Client</span><br>${p.c}<br><br><span class="mut">Year</span><br>${p.y}</div><div class="so-e m"><span class="mut">Family</span><br>${p.f}<br><br><span class="mut">Images</span><br>${imgs.length}</div><div class="so-s">${p.l}</div></div><div class="so-g">${imgs.slice(2).map(f=>`<div class="img" style="${bgi(f)}"></div>`).join('')}</div>`+nav}
- pv.className='on k-'+kind.toLowerCase();pv.innerHTML=html;carta.classList.remove('on');pv.scrollTop=0;pv.scrollLeft=0;
+ if(kind==='CAL')html+=`<nav class="nx"><a data-go="-1" title="${prev.t}"><i>&larr;</i><span>Previous project</span></a><a data-go="1" title="${next.t}"><span>Next project</span><i>&rarr;</i></a></nav>`;
+ pv.className='on k-'+kind.toLowerCase();pv.innerHTML=html;{const nx=pv.querySelector(':scope>.nx'),cg=pv.querySelector('.cg'),as=pv.querySelector('.cal>aside');if(nx&&cg&&as){cg.appendChild(nx.cloneNode(true));as.appendChild(nx);cg.insertAdjacentHTML('beforeend','<footer class="pf m"><section><div><span class="mut">Contact</span><a href="mailto:hello@donquiles.com">hello@donquiles.com</a></div><div><span class="mut">Instagram</span><a href="https://instagram.com/donquiles" target="_blank" rel="noopener">@donquiles</a></div></section><section><div><span class="mut">Located</span><span>Barcelona / London</span></div><a class="pf-top">Back to top &uarr;</a></section></footer>');pv.querySelector('.pf-top').onclick=()=>{pv.scrollTo({top:0,behavior:'smooth'});cg.scrollTo({top:0,behavior:'smooth'})};pv.querySelectorAll('.nx [data-go]').forEach(x=>x.onclick=()=>openP((i+ +x.dataset.go+N)%N))}}carta.classList.remove('on');pv.scrollTop=0;pv.scrollLeft=0;
  pv.querySelectorAll('.px').forEach(x=>x.onclick=()=>{pv.classList.remove('on');forceDark(false);if(pvClean){pvClean();pvClean=null}});
  pv.querySelectorAll('[data-go]').forEach(x=>x.onclick=()=>openP((i+ +x.dataset.go+N)%N));
  if(kind==='FILM'){const r=pv.querySelector('.reel');const wh=e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){e.preventDefault();r.scrollLeft+=e.deltaY}};r.addEventListener('wheel',wh,{passive:false})}
