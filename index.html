@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Alvaro Donquiles. Creative Direction, Design and AI. Barcelona / London.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://donquiles.github.io/Donquiles-web/"><meta property="og:title" content="Donquiles"><meta property="og:description" content="Alvaro Donquiles. Creative Direction, Design and AI. Barcelona / London."><meta property="og:image" content="https://donquiles.github.io/Donquiles-web/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Donquiles"><meta name="twitter:description" content="Alvaro Donquiles. Creative Direction, Design and AI. Barcelona / London."><meta name="twitter:image" content="https://donquiles.github.io/Donquiles-web/og.jpg">
+<link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Donquiles</title>
 <style>
 @font-face{font-family:"Balete";src:url(fonts/Balete-Extralight.otf) format("opentype");font-weight:200;font-display:swap}
@@ -335,6 +339,7 @@ body.lt.noline{--line:transparent}
 @media (max-width:760px){#pv.k-cal .cz{grid-template-columns:1fr;padding:22px 4px 50px}#pv.k-cal .cr3.wide{grid-template-columns:1fr 1fr 1fr}}
 
 #pv .cn,#pv .pn,#rname{display:none!important}
+#ft>span:last-child{grid-column:7/13!important;white-space:nowrap;text-align:right}
 #hero{position:fixed;inset:0;z-index:80;background:#000;color:#fff;display:none;overflow:hidden;cursor:pointer;-webkit-user-select:none;user-select:none;--hc:max(500px,36vw);--hgx:20px}
 body.hero-on #hero{display:block}
 #hero .hv{position:absolute;inset:0;background:#000 center/cover no-repeat;transform-origin:50% 50%}#hero .hv video{width:100%;height:100%;object-fit:cover;display:block}#hero .hv2{opacity:0;pointer-events:none}
@@ -579,7 +584,7 @@ function serve(k,glitch){
  if(k==null){k=Math.floor(R()*RECIPES.length);if(k===cur)k=(k+1)%RECIPES.length}
  const go=()=>{if(cleanup)cleanup();cleanup=null;stage.innerHTML='';cur=k;const r=RECIPES[k];
   document.body.dataset.r=r.id;document.body.classList.remove('lt','gr','cr','ow');if(r.tone)r.tone.split(' ').forEach(c=>document.body.classList.add(c));cleanup=r.make(stage)||null;if(r!==MUT)$('#rname').textContent='Recipe '+String(k+1).padStart(2,'0')+' — '+r.id;document.querySelectorAll('.pk').forEach((p,i)=>p.classList.toggle('on',i===k));
-  $('#ver').textContent='V.'+String(ver).padStart(4,'0')+' / '+new Date().toLocaleDateString('en-GB').replace(/\//g,'.')};
+  $('#ver').textContent='V.'+String(ver).padStart(4,'0')+' / '+new Date().toLocaleDateString('en-GB').replace(/\//g,'.').slice(0,5)};
  glitch?doGlitch(go):go();
 }
 function doGlitch(mid){const g=$('#gl');g.innerHTML='';const n=9;for(let i=0;i<n;i++){const s=document.createElement('i');const p=P[Math.floor(Math.random()*P.length)];
@@ -637,7 +642,7 @@ function recDumont(el){const w=document.createElement('div');w.className='r-dum'
  const famBtns=['All','Creative Direction','Art Direction','Graphic Design','AI'].map(f=>`<a data-f="${f}">${f}</a>`).join('');
  w.innerHTML=`<div class="mos">${pick.map(i=>`<div class="img" data-i="${i}" style="${bg(P[i].cov)}"><span>${P[i].t}</span></div>`).join('')}</div>
  <div class="low"><div class="ctl"><div><a data-v="Grid">Grid</a><a data-v="List">List</a></div><div><div style="margin-bottom:6px">Work</div>${famBtns}</div></div>
- <div class="feat img"></div><div class="lst"></div><div class="cp">Donquiles<br><span class="mut">Copyright © ${String(new Date().getFullYear()).slice(2)}</span></div></div>`;
+ <div class="feat img"></div><div class="lst"></div><div class="cp">Donquiles<br><span class="mut">Copyright ©</span></div></div>`;
  const feat=w.querySelector('.feat'),low=w.querySelector('.low');
  const setF=i=>{feat.style.backgroundImage=`url(${M+P[i].cov})`;feat.dataset.i=i;w.querySelectorAll('.lst div').forEach(d=>d.classList.toggle('on',+d.dataset.i===i))};
  const draw=()=>{const L=P.map((p,i)=>({p,i})).filter(o=>fam==='All'||(o.p.fs||[]).includes(fam));
@@ -678,7 +683,7 @@ function recMenil(el){const w=document.createElement('div');w.className='r-men';
 /* recipe 8 — Rue: a single line of small images drifting forever through empty space */
 function recRue(el){const w=document.createElement('div');w.className='r-rue';el.appendChild(w);
  const order=[...P.keys()].sort(()=>R()-.5);const one=order.map(i=>`<div class="img th" data-i="${i}" style="${bg(P[i].cov)}"></div>`).join('');
- w.innerHTML=`<div class="m bk mut">(Donquiles)</div><div class="line">${one+one+one}</div><div class="m lbl" id="rl">&nbsp;</div><div class="m ex">Explore the work. ${P.length} projects, served in random order. ©${new Date().getFullYear()}</div>`;
+ w.innerHTML=`<div class="m bk mut">(Donquiles)</div><div class="line">${one+one+one}</div><div class="m lbl" id="rl">&nbsp;</div><div class="m ex">Explore the work. ${P.length} projects, served in random order. ©</div>`;
  const line=w.querySelector('.line'),lbl=w.querySelector('#rl');let x=0,v=.35,boost=0,raf,hov=false;
  const seg=()=>line.scrollWidth/3;
  const GROW=1.45,size=()=>{const W=el.clientWidth,Ha=el.clientHeight-120,cur=W<760?W*.44:(parseFloat(getComputedStyle(document.body).getPropertyValue('--col'))||100)*3.4,bw=Math.min(W<760?W*.5:cur*.7,Ha*.95/GROW*.8);w.style.setProperty('--tw',bw+'px');w.style.setProperty('--tg',bw*GROW+'px')};size();addEventListener('resize',size);
@@ -718,7 +723,7 @@ function recSonori(el){const w=document.createElement('div');w.className='r-son'
 function recChroma(el){const w=document.createElement('div');w.className='r-chr';el.appendChild(w);let fam='All',mode='Grid';
  w.innerHTML=`<div class="hd2"><h2 id="ct">All</h2><div></div><div class="fl m"><span class="mut">Filter</span>${['All','Creative Direction','Art Direction','Graphic Design','AI'].map(f=>`<a data-f="${f}">${f}</a>`).join('')}</div><div class="vw m"><span class="mut">View</span><a data-v="Grid">Grid</a><a data-v="List">List</a></div></div>
  <div id="cb"></div><div class="mk">DONQUILES<sup>DQ</sup></div>
- <div class="fo m"><div>Donquiles<br><span class="mut">Creative Direction / Design / AI</span></div><div class="mut">Index<br>Info</div><div>Barcelona<br><span class="mut">${new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</span></div><div><span class="mut">Do you have a project? Let’s talk</span><br><a href="mailto:hello@donquiles.com">hello@donquiles.com</a></div></div>`;
+ <div class="fo m"><div>Donquiles<br><span class="mut">Creative Direction / Design / AI</span></div><div class="mut">Index<br>Info</div><div>Barcelona<br><span class="mut">${new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}</span></div><div><span class="mut">Do you have a project? Let’s talk</span><br><a href="mailto:hello@donquiles.com">hello@donquiles.com</a></div></div>`;
  const cb=w.querySelector('#cb');
  const draw=()=>{const L=P.map((p,i)=>({p,i})).filter(o=>fam==='All'||(o.p.fs||[]).includes(fam));w.querySelector('#ct').textContent=fam;
   w.querySelectorAll('[data-f]').forEach(a=>a.classList.toggle('on',a.dataset.f===fam));w.querySelectorAll('[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===mode));
