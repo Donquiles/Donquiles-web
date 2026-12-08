@@ -339,6 +339,7 @@ body.lt.noline{--line:transparent}
 @media (max-width:760px){#pv.k-cal .cz{grid-template-columns:1fr;padding:22px 4px 50px}#pv.k-cal .cr3.wide{grid-template-columns:1fr 1fr 1fr}}
 
 #pv .cn,#pv .pn,#rname{display:none!important}
+body .r-dock .intro .bio{display:block;margin-top:0;font-family:HDM,var(--disp)!important;text-transform:none!important;color:var(--fg);font-size:26px;line-height:1.04;letter-spacing:-.01em;max-width:none;filter:url(#inkm)}@media (min-width:761px){body .r-dock .intro{width:auto!important;right:var(--gx)!important}}@media (max-width:760px){body .r-dock .intro .bio{font-size:22px}}
 @media (max-width:760px){#pv.k-cal aside .cp{margin-top:28px!important}#pv.k-cal aside .pt{padding-bottom:0!important}}
 #pv.k-cal .cg .img{cursor:default!important}body #pv.k-cal .czt p{font-family:HDM,var(--disp)!important;text-transform:none!important;font-size:26px!important;line-height:1.04!important;letter-spacing:-.01em!important;max-width:25em;margin:0 0 .45em!important}body #pv.k-cal .czt p{filter:url(#inkm)}@media (max-width:760px){body #pv.k-cal .czt p{font-size:22px!important;max-width:none}}
 #pv.k-cal .pf.mf{display:block;flex:none;border-top:1px solid var(--line);margin-top:70px;padding:22px 14px 0;overflow:hidden}
@@ -792,7 +793,8 @@ let mutGen=0,mutTries=0;
 
 /* recipe 12 — Dock: one row at the bottom, covers swell as they reach the centre */
 function recDock(el){const w=document.createElement('div');w.className='r-dock';el.appendChild(w);
- w.innerHTML=`<div class="intro"><b>The kitchen</b><span>Alvaro Donquiles, art director in Barcelona. Art direction, design and AI. ${P.length} projects, never served the same way twice.</span></div>`;
+ w.innerHTML=`<div class="intro"><span class="bio">Alvaro Donquiles is a creative director and multidisciplinary designer working between Barcelona and London. He directs AI films and builds brands and campaigns where craft and CGI meet.</span></div>`;
+ {const it=w.querySelector('.intro'),fitI=()=>{if(innerWidth<=760){it.style.removeProperty('width');it.style.removeProperty('right');return}const c=document.getElementById('clk'),v=document.getElementById('ver');if(!c||!v)return;const r=document.createRange();r.selectNodeContents(c);const cr=r.getBoundingClientRect().right,vl=v.getBoundingClientRect().left,mid=cr+(vl-cr)*.72,L=it.getBoundingClientRect().left;it.style.setProperty('right','auto','important');it.style.setProperty('width',Math.max(300,mid-L)+'px','important')};requestAnimationFrame(fitI);addEventListener('resize',fitI)}
  const N=P.length,SPAN=7,pool=[];for(let k=-SPAN;k<=SPAN;k++){const d=document.createElement('div');d.className='it';d.innerHTML='<div class="img"></div><div class="nm m"><i></i><span></span><em></em></div><div class="fm m"></div>';w.appendChild(d);pool.push(d)}
  let c=Math.floor(R()*N),tc=c,raf;const mod=n=>((n%N)+N)%N;
  const tick=()=>{c+=(tc-c)*.1;const W=el.clientWidth,H=el.clientHeight,gap=6;
