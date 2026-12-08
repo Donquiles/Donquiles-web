@@ -339,6 +339,17 @@ body.lt.noline{--line:transparent}
 @media (max-width:760px){#pv.k-cal .cz{grid-template-columns:1fr;padding:22px 4px 50px}#pv.k-cal .cr3.wide{grid-template-columns:1fr 1fr 1fr}}
 
 #pv .cn,#pv .pn,#rname{display:none!important}
+#pv.k-cal .pf.mf{display:block;flex:none;border-top:1px solid var(--line);margin-top:70px;padding:22px 14px 0;overflow:hidden}
+#pv.k-cal .pf.mf .mf-g{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px 48px;align-items:start}
+#pv.k-cal .pf.mf .mf-e,#pv.k-cal .pf.mf .mf-c{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+#pv.k-cal .pf.mf .mf-big{font-family:HDM,var(--disp);font-size:clamp(30px,3.4vw,56px);line-height:1;letter-spacing:-.02em;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.12em;text-transform:none!important}
+#pv.k-cal .pf.mf .mf-t{opacity:.55}
+#pv.k-cal .pf.mf .mclk{width:40px;height:40px;margin-top:10px}#pv.k-cal .pf.mf .mclk circle{fill:rgba(128,128,128,.16);stroke:none}#pv.k-cal .pf.mf .mclk line{stroke:var(--fg);stroke-width:1.2;stroke-linecap:round}
+#pv.k-cal .pf.mf .mf-b{display:flex;flex-direction:row;justify-content:space-between;align-items:baseline;margin-top:90px}
+#pv.k-cal .pf.mf .mf-logo{display:block;margin:14px 0 0;aspect-ratio:9328/1548;background:var(--fg);-webkit-mask:var(--logo) left top/contain no-repeat;mask:var(--logo) left top/contain no-repeat;height:auto;width:100%;margin-bottom:-6%}
+#pv.k-cal .pf.mf a{font-size:inherit}#pv.k-cal .pf.mf a.m{font-size:var(--f-xs)}
+@media (max-width:760px){#pv.k-cal .pf.mf{padding:20px 4px 0;margin-top:56px}#pv.k-cal .pf.mf .mf-g{grid-template-columns:1fr 1fr;gap:28px 16px}#pv.k-cal .pf.mf .mf-e{grid-column:1/-1}#pv.k-cal .pf.mf .mf-big{font-size:30px}#pv.k-cal .pf.mf .mf-b{margin-top:56px}}
+
 #ft>span:last-child{grid-column:7/13!important;white-space:nowrap;text-align:right}
 #hero{position:fixed;inset:0;z-index:80;background:#000;color:#fff;display:none;overflow:hidden;cursor:pointer;-webkit-user-select:none;user-select:none;--hc:max(500px,36vw);--hgx:20px}
 body.hero-on #hero{display:block}
@@ -433,7 +444,7 @@ body.hero-on #hero{display:block}
  body:has(#pv.on) #ft{display:none}
  body:has(#pv.on) #pv{bottom:0}
  .r-dock .it:not(.c) .nm,.r-dock .it:not(.c) .fm{opacity:0}
- .r-dock .it{bottom:22vh}
+ .r-dock .it{bottom:64px}
 }
 #pv.k-cal .cg>div.crh.hx{display:block!important}#pv.k-cal .crh.hx>.img{width:min(100%,calc((100vh - 110px)*var(--arn,1.778)))}.hl{position:absolute;left:14px;top:12px;z-index:2;display:flex;align-items:center;gap:8px;color:#fff;text-shadow:0 0 10px rgba(0,0,0,.35);pointer-events:none;text-transform:uppercase}.hl{gap:12px}.hl i{width:7px;height:7px;border-radius:50%;background:#ff2b1c;box-shadow:0 0 6px rgba(255,43,28,.8);animation:hlb 1.6s steps(1) infinite}@keyframes hlb{50%{opacity:.15}}.hl .snd{position:static;mix-blend-mode:normal;pointer-events:auto;opacity:.75}.hl .snd:hover{opacity:1}
 .f45 .img{aspect-ratio:4/5!important}.cr1.f45{width:min(100%,calc((100vh - 110px)*.8));margin-left:auto}
@@ -577,7 +588,7 @@ const RECIPES=[
  {id:'ORBIT',hint:'Drag or scroll to turn / hover to stop',make:recOrbit,tone:'lt'},
  {id:'SONORI',hint:'Next / previous / ← →',make:recSonori,tone:'lt'},
  {id:'CHROMA',hint:'Scroll down / filter',make:recChroma,tone:'lt'}];
-const KEEP5=['DUMONT','RUE','DOCK','ORBIT','INDEX'];RECIPES.splice(0,RECIPES.length,...KEEP5.map(id=>RECIPES.find(r=>r.id===id)));
+const KEEP5=['DUMONT','RUE','DOCK','ORBIT'];RECIPES.splice(0,RECIPES.length,...KEEP5.map(id=>RECIPES.find(r=>r.id===id)));
 const MUT={id:'MUTANT',hint:'Two recipes, one body. Errors are part of the dish.',make:recMutant};
 
 function serve(k,glitch){
@@ -809,9 +820,9 @@ function recOrbit(el){const w=document.createElement('div');w.className='r-orb';
  const N=P.length,its=P.map((p,i)=>{const d=document.createElement('div');d.className='o';d.dataset.i=i;d.innerHTML=`<div class="img" style="background-image:url(${M+p.cov})"></div>`;w.appendChild(d);return d});
  let a=R()*Math.PI*2,v=.0026,boost=0,hov=-1,raf,front=-1;const TILT=-Math.PI/4;
  const tick=()=>{const W=el.clientWidth,H=el.clientHeight,cx=W/2,cy=H/2,mob=W<760;
-  const base=Math.min(H*.22,mob?165:180),A=Math.min((W/2-base*.45)/.76,(H/2-base*.62)/.76),B=A*.34;
+  const TL=mob?-1.22:TILT,base=mob?Math.min(H*.16,W*.34,140):Math.min(H*.22,180);let A;if(mob){const cs=Math.abs(Math.cos(TL)),sn=Math.abs(Math.sin(TL)),fx=Math.hypot(cs,.5*sn),fy=Math.hypot(sn,.5*cs);A=Math.min((W/2-base*.8*.58/2-14)/fx,(H/2-base*.58-70)/fy)}else A=Math.min((W/2-base*.45)/.76,(H/2-base*.62)/.76);const B=A*(mob?.5:.34);
   if(hov<0)a+=v;a+=boost;boost*=.93;let best=-2,bi=0;
-  its.forEach((d,i)=>{const t=a+i*2*Math.PI/N,ex=Math.cos(t)*A,ey=Math.sin(t)*B,x=cx+ex*Math.cos(TILT)-ey*Math.sin(TILT),y=cy+ex*Math.sin(TILT)+ey*Math.cos(TILT);
+  its.forEach((d,i)=>{const t=a+i*2*Math.PI/N,ex=Math.cos(t)*A,ey=Math.sin(t)*B,x=cx+ex*Math.cos(TL)-ey*Math.sin(TL),y=cy+ex*Math.sin(TL)+ey*Math.cos(TL);
    const depth=Math.sin(t),s=.5+.5*(depth+1)/2*1.15,h=base*s,wd=h*.8;if(depth>best){best=depth;bi=i}
    d.style.width=wd+'px';d.style.height=h+'px';d.style.transform=`translate(${x-wd/2}px,${y-h/2}px)`;d.style.zIndex=100+i;d.style.opacity=(.35+.65*(depth+1)/2).toFixed(3)});
   const show=hov>=0?hov:bi;if(show!==front){front=show;const p=P[show];lb.innerHTML=`${p.t}<span class="mut">${p.c} / ${p.y}</span>`}
@@ -870,7 +881,7 @@ function openP(i){const p=P[i],imgs=p.nc?p.g.slice():[p.cov,...p.g.filter(g=>g!=
   const g2=imgs[1]||null;
   html=head+`<div class="so"><div class="so-n mut m">${p.n}</div><h1 class="pt so-t">${p.t}</h1><div class="so-a img" style="${bgi(imgs[0])}"></div>${g2?`<div class="so-b img" style="${bgi(g2)}"></div>`:''}<div class="so-d m"><span class="mut">Client</span><br>${p.c}<br><br><span class="mut">Year</span><br>${p.y}</div><div class="so-e m"><span class="mut">Family</span><br>${p.f}<br><br><span class="mut">Images</span><br>${imgs.length}</div><div class="so-s">${p.l}</div></div><div class="so-g">${imgs.slice(2).map(f=>`<div class="img" style="${bgi(f)}"></div>`).join('')}</div>`+nav}
  if(kind==='CAL')html+=`<nav class="nx"><a data-go="-1" title="${prev.t}"><i>&larr;</i><span>Previous project</span></a><a data-go="1" title="${next.t}"><span>Next project</span><i>&rarr;</i></a></nav>`;
- pv.className='on k-'+kind.toLowerCase();pv.innerHTML=html;{const nx=pv.querySelector(':scope>.nx'),cg=pv.querySelector('.cg'),as=pv.querySelector('.cal>aside');if(nx&&cg&&as){cg.appendChild(nx.cloneNode(true));as.appendChild(nx);cg.insertAdjacentHTML('beforeend','<footer class="pf m"><section><div><span class="mut">Contact</span><a href="mailto:hello@donquiles.com">hello@donquiles.com</a></div><div><span class="mut">Instagram</span><a href="https://instagram.com/donquiles" target="_blank" rel="noopener">@donquiles</a></div></section><section><div><span class="mut">Located</span><span>Barcelona / London</span></div><a class="pf-top">Back to top &uarr;</a></section></footer>');pv.querySelector('.pf-top').onclick=()=>{pv.scrollTo({top:0,behavior:'smooth'});cg.scrollTo({top:0,behavior:'smooth'})};pv.querySelectorAll('.nx [data-go]').forEach(x=>x.onclick=()=>openP((i+ +x.dataset.go+N)%N))}}carta.classList.remove('on');pv.scrollTop=0;pv.scrollLeft=0;
+ pv.className='on k-'+kind.toLowerCase();pv.innerHTML=html;{const nx=pv.querySelector(':scope>.nx'),cg=pv.querySelector('.cg'),as=pv.querySelector('.cal>aside');if(nx&&cg&&as){cg.appendChild(nx.cloneNode(true));as.appendChild(nx);cg.insertAdjacentHTML('beforeend','<footer class="pf mf"><div class="mf-g"><div class="mf-e"><span class="m">(General enquiries)</span><a class="mf-big" href="mailto:hello@donquiles.com">hello@donquiles.com</a></div><div class="mf-c"><span class="m">(Barcelona)</span><span class="m mf-t" data-z="Europe/Madrid"></span><svg class="mclk" data-z="Europe/Madrid" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19.5"/><line class="hh" x1="20" y1="20" x2="20" y2="11"/><line class="mm" x1="20" y1="20" x2="20" y2="6"/></svg></div><div class="mf-c"><span class="m">(London)</span><span class="m mf-t" data-z="Europe/London"></span><svg class="mclk" data-z="Europe/London" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19.5"/><line class="hh" x1="20" y1="20" x2="20" y2="11"/><line class="mm" x1="20" y1="20" x2="20" y2="6"/></svg></div><div class="mf-c"><span class="m">(Social)</span><a class="m" href="https://instagram.com/donquiles" target="_blank" rel="noopener">Instagram</a></div></div><div class="mf-b m"><span>&copy; Donquiles. All rights.</span><a class="pf-top">Back to top &uarr;</a></div><div class="mf-logo"></div></footer>');window.__mclk&&window.__mclk();pv.querySelector('.pf-top').onclick=()=>{pv.scrollTo({top:0,behavior:'smooth'});cg.scrollTo({top:0,behavior:'smooth'})};pv.querySelectorAll('.nx [data-go]').forEach(x=>x.onclick=()=>openP((i+ +x.dataset.go+N)%N))}}carta.classList.remove('on');pv.scrollTop=0;pv.scrollLeft=0;
  pv.querySelectorAll('.px').forEach(x=>x.onclick=()=>{pv.classList.remove('on');forceDark(false);if(pvClean){pvClean();pvClean=null}});
  pv.querySelectorAll('[data-go]').forEach(x=>x.onclick=()=>openP((i+ +x.dataset.go+N)%N));
  if(kind==='FILM'){const r=pv.querySelector('.reel');const wh=e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){e.preventDefault();r.scrollLeft+=e.deltaY}};r.addEventListener('wheel',wh,{passive:false})}
@@ -957,6 +968,8 @@ document.body.classList.add('noline');
  document.getElementById('home').addEventListener('click',()=>{pvE.classList.remove('on');show(true)});
  
  go(0);if(pvE.classList.contains('on'))from=true;else show(true)})();
+
+(()=>{const f=(z,o)=>new Intl.DateTimeFormat('en-GB',Object.assign({timeZone:z},o)).format(new Date());window.__mclk=()=>{document.querySelectorAll('.mf-t').forEach(e=>e.textContent=f(e.dataset.z,{hour:'2-digit',minute:'2-digit',hour12:false}));document.querySelectorAll('.mclk').forEach(c=>{const [h,m]=f(c.dataset.z,{hour:'2-digit',minute:'2-digit',hour12:false}).split(':').map(Number);c.querySelector('.hh').setAttribute('transform',`rotate(${(h%12)*30+m*.5} 20 20)`);c.querySelector('.mm').setAttribute('transform',`rotate(${m*6} 20 20)`)})};setInterval(()=>window.__mclk(),20000);window.__mclk()})();
 </script>
 </body>
 </html>
