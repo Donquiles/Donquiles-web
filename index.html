@@ -793,7 +793,7 @@ let mutGen=0,mutTries=0;
 
 /* recipe 12 — Dock: one row at the bottom, covers swell as they reach the centre */
 function recDock(el){const w=document.createElement('div');w.className='r-dock';el.appendChild(w);
- w.innerHTML=`<div class="intro"><span class="bio">Alvaro Donquiles is a creative director and multidisciplinary designer working between Barcelona and London. He directs AI films and builds brands and campaigns where craft and CGI meet.</span></div>`;
+ w.innerHTML=`<div class="intro"><span class="bio">Alvaro Donquiles is a creative director and multidisciplinary designer working between Barcelona and London. He directs films and builds brands and campaigns where craft, CGI and artificial intelligence meet.</span></div>`;
  {const it=w.querySelector('.intro'),fitI=()=>{if(innerWidth<=760){it.style.removeProperty('width');it.style.removeProperty('right');return}const c=document.getElementById('clk'),v=document.getElementById('ver');if(!c||!v)return;const r=document.createRange();r.selectNodeContents(c);const cr=r.getBoundingClientRect().right,vl=v.getBoundingClientRect().left,mid=cr+(vl-cr)*.72,L=it.getBoundingClientRect().left;it.style.setProperty('right','auto','important');it.style.setProperty('width',Math.max(300,mid-L)+'px','important')};requestAnimationFrame(fitI);addEventListener('resize',fitI)}
  const N=P.length,SPAN=7,pool=[];for(let k=-SPAN;k<=SPAN;k++){const d=document.createElement('div');d.className='it';d.innerHTML='<div class="img"></div><div class="nm m"><i></i><span></span><em></em></div><div class="fm m"></div>';w.appendChild(d);pool.push(d)}
  let c=Math.floor(R()*N),tc=c,raf;const mod=n=>((n%N)+N)%N;
