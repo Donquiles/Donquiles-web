@@ -223,7 +223,7 @@ body{font-size:var(--f-s)}.m{font-size:var(--f-xs)}
 #pv .x{right:var(--gx);top:14px}
 /* carta */
 .row{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);padding:6px var(--gx)}
-.row>*:nth-child(1){grid-column:1/2}.row>*:nth-child(2){grid-column:2/7}.row>*:nth-child(3){grid-column:7/10}.row>*:nth-child(4){grid-column:10/12}.row>*:nth-child(5){grid-column:12/13;justify-self:end}
+.row>*:nth-child(1){grid-column:1/2}.row>*:nth-child(2){grid-column:2/6}.row>*:nth-child(3){grid-column:6/8}.row>*:nth-child(4){grid-column:8/10}.row>*:nth-child(5){grid-column:10/13;justify-self:end;text-align:right}
 #carta .ct{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);padding:48px var(--gx) 60px}
 #carta .ct>*:nth-child(1){grid-column:1/4}#carta .ct>*:nth-child(2){grid-column:4/10!important;font-size:var(--f-m)!important}#carta .ct>*:nth-child(3){grid-column:10/13}
 @media (max-width:760px){
@@ -232,7 +232,7 @@ body{font-size:var(--f-s)}.m{font-size:var(--f-xs)}
  .r-men .card{width:calc(var(--col) * 9 + var(--gut) * 8)}.r-men .sel{left:var(--gx)}
  .r-rue .th{width:calc(var(--col) * 3.4)}
  #pv .top>*:nth-child(n){grid-column:span 6}#pv .lede{grid-column:1/13!important}#pv .gal div{grid-column:span 6}
- .row>*:nth-child(1){grid-column:1/3}.row>*:nth-child(2){grid-column:3/11}.row>*:nth-child(5){grid-column:11/13}
+ .row>*:nth-child(1){grid-column:1/3}.row>*:nth-child(2){grid-column:3/11}.row>*:nth-child(5){grid-column:3/13;grid-row:2;justify-self:start;text-align:left;margin:-10px 0 4px 38px;opacity:.75}
  #carta .ct>*:nth-child(n){grid-column:1/13!important}}
 
 /* ══ TYPE — Art Company Mono, always uppercase ══ */
@@ -376,7 +376,30 @@ body #hd nav a{font-size:11.5px!important}#spot .spw{width:min(720px,calc(100vw 
 @keyframes uaTw{from{transform:scale(1)}to{transform:scale(1.4)}}
 @keyframes uaBr{from{filter:brightness(.92)}to{filter:brightness(1.08)}}
 @media (prefers-reduced-motion:reduce){#hero .hv .ua1,#hero .hv .ua2{animation:none}}
-.atg{position:absolute;font-family:HDM,var(--disp);line-height:1;letter-spacing:0;text-transform:uppercase;white-space:nowrap;pointer-events:none}.r-dock .it>.fm,.r-dock .fm.m{display:none!important}#hero .hst{font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;opacity:.45;margin-top:12px;min-height:1em}@media(max-width:760px){#hero .hst{font-size:8px;opacity:.3;margin-top:8px}}body #pick .pk::after{inset:-8px -2px}@media (max-width:760px){body #pick{transform:translateY(-14px)}}
+.atg{position:absolute;font-family:HDM,var(--disp);line-height:1;letter-spacing:0;text-transform:uppercase;white-space:nowrap;pointer-events:none}.r-dock .it>.fm,.r-dock .fm.m{display:none!important}#hero .hst{font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;opacity:.45;margin-top:12px;min-height:1em}@media(max-width:760px){#hero .hst{font-size:8px;opacity:.3;margin-top:8px}}#carta .inf{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);padding:40px var(--gx) 40px;row-gap:0}
+#carta .inf .ib{grid-column:1/4;padding-top:6px;font-size:11.5px;letter-spacing:.04em;text-transform:uppercase}
+#carta .inf .ib~.ib{margin-top:96px}
+#carta .inf .it1,#carta .inf .it2,#carta .inf .tl,#carta .inf .sv,#carta .inf .ic{grid-column:4/12}
+#carta .inf .ib:nth-of-type(1){grid-row:1}#carta .inf .it1{grid-row:1;margin:0}#carta .inf .it2{grid-row:2;margin:.6em 0 0}
+#carta .inf .it1,#carta .inf .it2{font-family:HDM,var(--disp);font-size:clamp(26px,2.6vw,40px);line-height:1.04;letter-spacing:-.01em;text-transform:none;filter:url(#inkm);max-width:22em}
+#carta .inf .it2{color:var(--mut)}
+#carta .inf .tl{list-style:none;padding:0;margin:96px 0 0;position:relative}
+#carta .inf .tl:before{content:'';position:absolute;left:5px;top:12px;bottom:12px;width:1px;background:var(--line,rgba(128,128,128,.3))}
+#carta .inf .tl li{position:relative;padding:0 0 44px 40px;cursor:pointer;color:var(--mut);transition:color .35s}
+#carta .inf .tl li:last-child{padding-bottom:0}
+#carta .inf .tl li i{position:absolute;left:0;top:30px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:1px solid var(--mut);transition:background .35s,border-color .35s,transform .35s}
+#carta .inf .tl li.on{color:var(--fg)}#carta .inf .tl li.on i{background:var(--fg);border-color:var(--fg);transform:scale(1.25)}
+#carta .inf .tl .tt{font-family:HDM,var(--disp);font-size:clamp(30px,3.2vw,52px);line-height:.95;letter-spacing:-.02em;text-transform:uppercase;filter:url(#inkm)}
+#carta .inf .tl .ts{font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;margin-top:10px}
+#carta .inf .tl .td{font-size:15px;line-height:1.35;max-width:34em;margin-top:8px;max-height:0;overflow:hidden;opacity:0;transition:max-height .5s,opacity .4s}
+#carta .inf .tl li.on .td{max-height:6em;opacity:1}
+#carta .inf .sv{list-style:none;padding:0;margin:96px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:6px 24px}
+#carta .inf .sv li{font-family:HDM,var(--disp);font-size:clamp(24px,2.2vw,34px);line-height:1.1;text-transform:uppercase;filter:url(#inkm)}
+#carta .inf .ic{margin-top:96px}#carta .inf .ic>a{font-family:HDM,var(--disp);font-size:clamp(30px,3.6vw,60px);line-height:1;filter:url(#inkm)}
+#carta .inf .ic .m{display:flex;gap:24px;margin-top:14px;font-size:11.5px;letter-spacing:.04em;text-transform:uppercase}
+#carta .inf .it1,#carta .inf .it2,#carta .inf .ic>a{text-transform:none!important}#carta .inf .tl .ty{font-size:11.5px;letter-spacing:.04em;margin-bottom:8px}#carta .inf .ib:nth-of-type(2),#carta .inf .tl{grid-row:3}#carta .inf .ib:nth-of-type(3),#carta .inf .sv{grid-row:4}#carta .inf .ib:nth-of-type(4),#carta .inf .ic{grid-row:5}#carta .inf .ib:nth-of-type(n+2){margin-top:96px;padding-top:12px}#carta .inf .sv li{color:var(--mut);transition:color .3s;cursor:default}#carta .inf .sv li.on{color:var(--fg)}#carta .pf.mf{display:block;flex:none;border-top:1px solid var(--line);margin-top:70px;padding:22px 14px 0;overflow:hidden}#carta .pf.mf .mf-g{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px 48px;align-items:start}#carta .pf.mf .mf-e,#carta .pf.mf .mf-c{display:flex;flex-direction:column;gap:8px;align-items:flex-start}#carta .pf.mf .mf-big{font-family:HDM,var(--disp);font-size:clamp(30px,3.4vw,56px);line-height:1;letter-spacing:-.02em;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.12em;text-transform:none!important}#carta .pf.mf .mf-t{opacity:.55}#carta .pf.mf .mclk{width:40px;height:40px;margin-top:10px}#carta .pf.mf .mclk circle{fill:rgba(128,128,128,.16);stroke:none}#carta .pf.mf .mclk line{stroke:var(--fg);stroke-width:1.2;stroke-linecap:round}#carta .pf.mf .mf-b{display:flex;flex-direction:row;justify-content:space-between;align-items:baseline;margin-top:90px}#carta .pf.mf .mf-logo{display:block;margin:14px 0 0;aspect-ratio:9328/1548;background:var(--fg);-webkit-mask:var(--logo) left top/contain no-repeat;mask:var(--logo) left top/contain no-repeat;height:auto;width:100%;margin-bottom:-6%}#carta .pf.mf a{font-size:inherit}#carta .pf.mf a.m{font-size:var(--f-xs)}@media (max-width:760px){#carta .pf.mf{padding:20px 4px 0;margin-top:56px}#carta .pf.mf .mf-g{grid-template-columns:1fr 1fr;gap:28px 16px}#carta .pf.mf .mf-e{grid-column:1/-1}#carta .pf.mf .mf-big{font-size:30px}#carta .pf.mf .mf-b{margin-top:56px}}#carta .inf .sv li{font-size:clamp(30px,3.2vw,52px)!important;line-height:1.05!important}@media(max-width:760px){#carta .inf .sv li{font-size:30px!important}}#carta .pf.mf{margin:90px var(--gx) 0}svg.mclk{display:none!important}@media (min-width:761px){#carta .inf .sv li{white-space:nowrap}.row>*:nth-child(5){white-space:nowrap}}#carta .ix{padding:120px var(--gx) 10px;font-size:11.5px;letter-spacing:.04em;text-transform:uppercase}
+@media(max-width:760px){#carta .inf{display:block;padding:28px 14px 20px}#carta .inf .ib{margin:56px 0 14px}#carta .inf .ib:first-child{margin-top:0}#carta .inf .tl,#carta .inf .sv,#carta .inf .ic{margin-top:0}#carta .inf .it1,#carta .inf .it2{font-size:24px}#carta .inf .tl .tt{font-size:30px}#carta .inf .sv{grid-template-columns:1fr}#carta .inf .sv li{font-size:24px}#carta .inf .ic>a{font-size:28px}#carta .ix{padding:80px 14px 10px}}
+body #pick .pk::after{inset:-8px -2px}@media (max-width:760px){body #pick{transform:translateY(-14px)}}
 #cook{display:none!important}#night{margin-right:0!important;display:inline-block;width:30px;height:17px;border-radius:9px;background:rgba(128,128,128,.32);position:relative;cursor:pointer;vertical-align:middle;transition:background .3s;padding:0!important}#night i{position:absolute;left:2px;top:2px;width:13px;height:13px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .3s cubic-bezier(.65,0,.25,1)}body.night #night{background:#f2f2f2}body.night #night i{transform:translateX(13px);background:#0b0b0b}
 body .r-dock .intro .bio{display:block;margin-top:0;font-family:HDM,var(--disp)!important;text-transform:none!important;color:var(--fg);font-size:26px;line-height:1.04;letter-spacing:-.01em;max-width:none;filter:url(#inkm)}@media (min-width:761px){body .r-dock .intro{width:auto!important;right:var(--gx)!important}}@media (max-width:760px){body .r-dock .intro .bio{font-size:22px}}
 @media (max-width:760px){#pv.k-cal aside .cp{margin-top:28px!important}#pv.k-cal aside .pt{padding-bottom:0!important}}
@@ -833,7 +856,7 @@ let mutGen=0,mutTries=0;
 
 /* recipe 12 — Dock: one row at the bottom, covers swell as they reach the centre */
 function recDock(el){const w=document.createElement('div');w.className='r-dock';el.appendChild(w);
- w.innerHTML=`<div class="intro"><span class="bio">Alvaro Donquiles is a creative director and multidisciplinary designer working between Barcelona and London. He directs films and builds brands and campaigns where craft, CGI and artificial intelligence meet.</span></div>`;
+ w.innerHTML=`<div class="intro"><span class="bio">Álvaro Donquiles is a creative director and multidisciplinary designer working between Barcelona and London. He directs films and builds brands and campaigns where craft, CGI and artificial intelligence meet.</span></div>`;
  {const it=w.querySelector('.intro'),fitI=()=>{if(innerWidth<=760){it.style.removeProperty('width');it.style.removeProperty('right');return}const vl=innerWidth-24,mid=innerWidth*.8,L=it.getBoundingClientRect().left;it.style.setProperty('right','auto','important');const bio=it.querySelector('.bio')||it;bio.style.removeProperty('font-size');let lh=parseFloat(getComputedStyle(bio).lineHeight)||parseFloat(getComputedStyle(bio).fontSize)*1.04;let lo=300,hi=Math.max(300,mid-L);it.style.setProperty('width',hi+'px','important');if(bio.getBoundingClientRect().height>lh*3.5){hi=Math.max(300,vl-L-24);it.style.setProperty('width',hi+'px','important');let fs=parseFloat(getComputedStyle(bio).fontSize);while(bio.getBoundingClientRect().height>lh*3.5&&fs>14){fs-=1;bio.style.setProperty('font-size',fs+'px','important');lh=parseFloat(getComputedStyle(bio).lineHeight)}}if(bio.getBoundingClientRect().height<=lh*3.5){for(let n=0;n<14;n++){const m=(lo+hi)/2;it.style.setProperty('width',m+'px','important');if(bio.getBoundingClientRect().height>lh*3.5)lo=m;else hi=m}}it.style.setProperty('width',Math.ceil(hi)+'px','important')};requestAnimationFrame(fitI);addEventListener('resize',fitI)}
  const N=P.length,SPAN=7,pool=[];for(let k=-SPAN;k<=SPAN;k++){const d=document.createElement('div');d.className='it';d.innerHTML='<div class="img"></div><div class="nm m"><i></i><span></span><em></em></div><div class="fm m"></div>';w.appendChild(d);pool.push(d)}
  let c=0,tc=c,raf;const mod=n=>((n%N)+N)%N;
@@ -881,10 +904,30 @@ function recOrbit(el){const w=document.createElement('div');w.className='r-orb';
 
 /* ── the menu (always there) ── */
 const carta=$('#carta'),pv=$('#pv');
-function openCarta(){carta.innerHTML=`<div class="row m mut" style="cursor:default"><span>No.</span><span>Project</span><span class="hm">Family</span><span class="hm">Client</span><span>Year</span></div>`+
- P.map((p,i)=>`<div class="row" data-i="${i}"><span class="m mut">${p.n}</span><span style="display:flex;gap:10px;align-items:center"><span class="img th" style="${bg(p.cov)}"></span>${p.t}</span><span class="m mut hm">${p.f}</span><span class="m mut hm">${p.c}</span><span class="m mut">${p.y}</span></div>`).join('')+
- `<div class="ct"><div class="m mut">About</div><div style="grid-column:2/4;font-size:15px;line-height:1.35">Alvaro Donquiles is a creative director and multidisciplinary designer working between Barcelona and London. He directs films and builds brands and campaigns where craft, CGI and artificial intelligence meet.</div><div class="m"><a href="mailto:hello@donquiles.com">hello@donquiles.com</a><br><a href="https://instagram.com/donquiles" target="_blank">Instagram ↗</a></div></div>`;
- carta.classList.add('on');pv.classList.remove('on')}
+const TL=[
+ ['2016 — 2020','Graphic Design','BAU, Barcelona / LUCA School of Arts, Gent'],
+ ['2020 — 2021','Master in Audiovisual Innovation','BAU, Barcelona'],
+ ['2021 — 2023','SNOOP','Graphic Designer'],
+ ['2023 — 2025','VICIO','Graphic Designer / Art Director'],
+ ['2025 — 2027','SLAPS Creative','Creative Director / Senior Art Director'],
+ ['2027 — [+]','Donquiles','Independent Creative Director and AI Artist']];
+const FTH='<footer class="pf mf"><div class="mf-g"><div class="mf-e"><span class="m">(General enquiries)</span><a class="mf-big" href="mailto:hello@donquiles.com">hello@donquiles.com</a></div><div class="mf-c"><span class="m">(Barcelona)</span><span class="m mf-t" data-z="Europe/Madrid"></span><svg class="mclk" data-z="Europe/Madrid" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19.5"/><line class="hh" x1="20" y1="20" x2="20" y2="11"/><line class="mm" x1="20" y1="20" x2="20" y2="6"/></svg></div><div class="mf-c"><span class="m">(London)</span><span class="m mf-t" data-z="Europe/London"></span><svg class="mclk" data-z="Europe/London" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19.5"/><line class="hh" x1="20" y1="20" x2="20" y2="11"/><line class="mm" x1="20" y1="20" x2="20" y2="6"/></svg></div><div class="mf-c"><span class="m">(Social)</span><a class="m" href="https://instagram.com/donquiles" target="_blank" rel="noopener">Instagram</a></div></div><div class="mf-b m"><span>&copy; Donquiles. All rights.</span><a class="pf-top">Back to top &uarr;</a></div><div class="mf-logo"></div></footer>';const SV=['Creative Direction','Art Direction','Brand Identity','AI Direction & Production','Graphic Design','CGI Direction'];
+const INFO=`<section class="inf">
+ <div class="ib m mut">About</div>
+ <p class="it1">Álvaro Donquiles is an independent Creative Director and AI Artist working between Barcelona and London.</p>
+ <p class="it2">Trained in graphic design and audiovisual innovation, he spent two years as graphic designer and art director at VICIO, then led creative and art direction at SLAPS Creative for brands like Oakley, Wilson, Under Armour, Revolut and Polymarket. He brings the whole arc: the idea, the world around it, and the craft to make it land.</p>
+ <div class="ib m mut">Experience</div>
+ <ol class="tl">${TL.map((t,i)=>`<li data-k="${i}"><i></i><div class="ty m">${t[0]}</div><div class="tt">${t[1]}</div><div class="ts m">${t[2]}</div></li>`).join('')}</ol>
+ <div class="ib m mut">Services</div>
+ <ul class="sv">${SV.map((x,i)=>`<li${i?'':' class="on"'}>${x}</li>`).join('')}</ul>
+</section>`;
+function tlSync(){const L=[...carta.querySelectorAll('.tl li')];if(!L.length)return;const mid=innerHeight*.5;let b=0,bd=1e9;L.forEach((li,k)=>{const r=li.getBoundingClientRect(),d=Math.abs(r.top+14-mid);if(d<bd){bd=d;b=k}});if(carta._tlk!=null&&carta._tlManual&&Date.now()-carta._tlManual<900)b=carta._tlk;L.forEach((li,k)=>li.classList.toggle('on',k===b));carta._tlk=b}
+carta.addEventListener('scroll',tlSync,{passive:true});carta.addEventListener('pointerover',e=>{const li=e.target.closest('.sv li');if(!li||li.classList.contains('on'))return;li.parentNode.querySelectorAll('li').forEach(x=>x.classList.toggle('on',x===li))});addEventListener('resize',tlSync);
+carta.addEventListener('click',e=>{const li=e.target.closest('.tl li');if(!li)return;carta._tlk=+li.dataset.k;carta._tlManual=Date.now();const r=li.getBoundingClientRect();carta.scrollBy({top:r.top+14-innerHeight*.5,behavior:'smooth'});tlSync()});
+
+function openCarta(){carta.innerHTML=INFO+`<div class="ix m mut">Index</div><div class="row m mut" style="cursor:default"><span>No.</span><span>Project</span><span class="hm">Family</span><span class="hm">Client</span><span>Year</span></div>`+
+ P.map((p,i)=>`<div class="row" data-i="${i}"><span class="m mut">${p.n}</span><span style="display:flex;gap:10px;align-items:center"><span class="img th" style="${bg(p.cov)}"></span>${p.t}</span><span class="m mut hm">${p.f}</span><span class="m mut hm">${p.c}</span><span class="m mut">${p.y}</span></div>`).join('');
+ carta.insertAdjacentHTML('beforeend',FTH);window.__mclk&&window.__mclk();carta.querySelector('.pf-top').onclick=()=>carta.scrollTo({top:0,behavior:'smooth'});carta.classList.add('on');pv.classList.remove('on');carta.scrollTop=0;tlSync()}
 carta.addEventListener('click',e=>{const t=e.target.closest('[data-i]');if(t)openP(+t.dataset.i)});
 /* ── INTERIORS: each home serves its own inside ── */
 const INT={INDEX:'CAL',STRIPS:'CAL',DUMONT:'CAL',RUE:'CAL',DOCK:'CAL',ORBIT:'CAL'};
@@ -947,7 +990,7 @@ function openP(i){const p=P[i],imgs=p.nc?p.g.slice():[p.cov,...p.g.filter(g=>g!=
  if(kind==='SHEET'){const z=pv.querySelector('.shz');pv.querySelector('.sht').onclick=e=>{const t=e.target.closest('[data-k]');if(!t)return;z.firstChild.style.backgroundImage=t.style.backgroundImage;z.classList.add('on')};z.onclick=()=>z.classList.remove('on')}
 }
 $('#bIdx').onclick=()=>carta.classList.contains('on')?carta.classList.remove('on'):openCarta();
-$('#bInfo').onclick=()=>{openCarta();carta.scrollTop=carta.scrollHeight};
+$('#bInfo').onclick=()=>{openCarta();carta.scrollTop=0};
 $('#home').onclick=()=>{carta.classList.remove('on');pv.classList.remove('on')};
 $('#cook').onclick=()=>{ver++;try{localStorage.setItem('dq-ver',ver)}catch(e){}R=rng(ver*7919);carta.classList.remove('on');pv.classList.remove('on');serve(null,true)};
 addEventListener('keydown',e=>{if(e.key==='Escape'){pv.classList.remove('on');carta.classList.remove('on')}if((e.key==='r'||e.key==='R')&&!e.metaKey&&!e.ctrlKey&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName))$('#cook').click();
