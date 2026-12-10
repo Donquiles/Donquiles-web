@@ -1045,8 +1045,8 @@ const slugOf=p=>SLX[p.t]||p.t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,
 if(/(^|\.)donquiles\.eu$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)){let _r=false;const _op=openP;
  openP=function(i){_op(i);document.title=P[i].t+' — Donquiles';if(!_r){const u='/'+slugOf(P[i])+'/';if(location.pathname!==u)history.pushState({p:i},'',u)}};
  new MutationObserver(()=>{if(!pv.classList.contains('on')&&location.pathname!=='/'){document.title='Donquiles';history.pushState({},'','/')}}).observe(pv,{attributes:true,attributeFilter:['class']});
- const route=()=>{const s=location.pathname.replace(/^\/+|\/+$/g,'');const i=s?P.findIndex(p=>slugOf(p)===s):-1;_r=true;if(i>=0){if(document.body.classList.contains('hero-on')){const w=document.querySelector('#hero [data-h="work"]');w&&w.click()}openP(i)}else pv.classList.remove('on');_r=false};
- addEventListener('popstate',route);if(location.pathname!=='/')setTimeout(route,80)}
+ const route=()=>{const s=location.pathname.replace(/^\/+|\/+$/g,'');const i=s?P.findIndex(p=>slugOf(p)===s):-1;_r=true;if(i>=0){if(document.body.classList.contains('hero-on')){document.body.classList.remove('hero-on');document.querySelectorAll('#hero video').forEach(v=>{try{v.pause()}catch(e){}})}openP(i)}else pv.classList.remove('on');_r=false};
+ addEventListener('popstate',route);if(location.pathname!=='/')setTimeout(route,250)}
 
 
 /* night mode toggle, remembered between visits */
