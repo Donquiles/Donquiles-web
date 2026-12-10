@@ -2,10 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<base href="/">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Alvaro Donquiles. Creative Direction, Design and AI. Barcelona / London.">
-<meta property="og:type" content="website"><meta property="og:url" content="https://donquiles.eu/"><meta property="og:title" content="Donquiles"><meta property="og:description" content="Alvaro Donquiles. Creative Direction, Design and AI. Barcelona / London."><meta property="og:image" content="https://donquiles.eu/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Donquiles"><meta name="twitter:description" content="Alvaro Donquiles. Creative Direction, Design and AI. Barcelona / London."><meta name="twitter:image" content="https://donquiles.eu/og.jpg">
+<meta name="description" content="Álvaro Donquiles. Creative Director — Film, Design &amp; AI. Barcelona / London.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://donquiles.eu/"><meta property="og:title" content="Donquiles"><meta property="og:description" content="Álvaro Donquiles. Creative Director — Film, Design &amp; AI. Barcelona / London."><meta property="og:image" content="https://donquiles.eu/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Donquiles"><meta name="twitter:description" content="Álvaro Donquiles. Creative Director — Film, Design &amp; AI. Barcelona / London."><meta name="twitter:image" content="https://donquiles.eu/og.jpg">
 <link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Donquiles</title>
 <style>
@@ -1038,6 +1039,15 @@ $('#pick').onclick=e=>{const a=e.target.closest('[data-k]');if(a){carta.classLis
 serve(null,false);
 /* TEMP (work mode): open straight into a project while we load the real work. Set to null to switch off. */
 const DEV_OPEN=null;if(DEV_OPEN){serve(0,false);const di=P.findIndex(x=>x.t===DEV_OPEN);if(di>=0)openP(di)}
+/* routes: donquiles.eu/<project>/ — each project has its own address (only on the real site) */
+const SLX={"Oakley Shield":"oakley-shield","Loli Zazou Sonar 2026":"loli-zazou","GOBIK The One Off":"gobik","BCN Snipes":"snipes-bcn","Resistance Ibiza":"resistance-ibiza","VICIO":"vicio","VICIO — Campaigns":"vicio-campaigns","Wilson Defyer":"wilson-defyer","A-D Atelier × Vele Yaga":"vele-yaga","Under Armour × Dick’s":"under-armour","BETR":"betr","BIOMORPH":"biomorph","ANTS":"ants","Aggressive Silence":"silvereyes","[UNVRS]":"unvrs","Hero Motorsports - DIRT.E":"hero-motorsport","Digital Healers":"digital-healers","Revolut Business":"revolut","Polymarket × Logan Paul":"polymarket","12FORWARD":"12forward","MELLER — Lab 002":"meller","Future Creator Prize":"future-creator-prize"};
+const slugOf=p=>SLX[p.t]||p.t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/['’]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+if(/(^|\.)donquiles\.eu$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)){let _r=false;const _op=openP;
+ openP=function(i){_op(i);document.title=P[i].t+' — Donquiles';if(!_r){const u='/'+slugOf(P[i])+'/';if(location.pathname!==u)history.pushState({p:i},'',u)}};
+ new MutationObserver(()=>{if(!pv.classList.contains('on')&&location.pathname!=='/'){document.title='Donquiles';history.pushState({},'','/')}}).observe(pv,{attributes:true,attributeFilter:['class']});
+ const route=()=>{const s=location.pathname.replace(/^\/+|\/+$/g,'');const i=s?P.findIndex(p=>slugOf(p)===s):-1;_r=true;if(i>=0){if(document.body.classList.contains('hero-on')){const w=document.querySelector('#hero [data-h="work"]');w&&w.click()}openP(i)}else pv.classList.remove('on');_r=false};
+ addEventListener('popstate',route);if(location.pathname!=='/')setTimeout(route,80)}
+
 
 /* night mode toggle, remembered between visits */
 const nightBtn=document.getElementById('night');
